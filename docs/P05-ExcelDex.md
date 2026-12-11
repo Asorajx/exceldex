@@ -1,8 +1,8 @@
-# ExcelDex
+# Project 05 - ExcelDex
 
-Personal Project 05
+Duration: 13 - 14 November 2026
 
-Completed: 14 November 2026
+Source code: [github.com/Asorajx/exceldex](https://github.com/Asorajx/exceldex)
 
 ## 1. Overview
 
@@ -12,7 +12,7 @@ Users search by function name or by describing what they want to do, and get a p
 
 ### 1.1 Problem
 
-Finding the right Excel function or shortcut often means knowing its exact name or reading long tutorials. This makes simple questions, such as how to look up a value or combine text, slower to answer than they should be.
+Looking up an Excel function by name works when the name is already known. When only the task is known, such as looking up a value or combining text, the first step is working out which function to look for.
 
 ### 1.2 Solution
 
@@ -26,54 +26,71 @@ ExcelDex answers "how do I do this in Excel?" with one search. Results appear as
 - Measure search quality instead of assuming it works
 - Stay small, static, accessible and well tested
 
-### 1.4 Features
+### 1.4 Key Features
 
 | Feature | Description |
 |---|---|
-| Search | Find entries by name, task, typo, word form, or text inside steps and notes. |
-| Formula Builder | Edit the arguments of a formula, add optional arguments, reset, and copy. |
-| Live Explanation | The plain-English explanation rewrites itself as the formula changes. |
-| Sample Data | Every example shows its sample data and the result. |
-| Tips | Keyboard shortcuts and how-tos, with Windows and Mac keycaps marked "hold together" or "press in turn". |
-| Filters | Home page filters for Functions, Tips and each topic, with multiple selections allowed. |
-| Themes & Layout | Light and dark themes, keyboard-friendly search, and a responsive layout. |
-| Privacy | No accounts, no analytics, no third-party requests, and self-hosted fonts. |
+| Search | Find an Excel function or tip by its name, by describing the task, or even with a typo. |
+| Formula Builder | Edit a formula's arguments and copy it into Excel. |
+| Live Explanation | A plain-English explanation that rewrites itself as the formula changes. |
+| Worked Examples | Every example shows its sample data and the result. |
+| Tips | Keyboard shortcuts and how-tos for Windows and Mac. |
+| Sources | Each entry links to the Microsoft page it was checked against. |
+| Privacy | No accounts, no analytics and no third-party requests. |
 
 ## 2. Scope
 
-### 2.1 In Scope
-
-- Function entries and tips grouped by topic.
-- Search by name, partial name, task, typo, word form, and body text.
-- A formula builder with required and optional arguments.
-- Plain-English explanations, sample data and results for every example.
-- Source links and last-checked dates for each entry.
-- Light and dark themes with a responsive layout.
-- Automated accessibility, privacy and search-quality checks.
-
-### 2.2 Out of Scope
-
 The current implementation does not provide:
 
-- A backend, database or user accounts.
-- An AI assistant.
-- A spreadsheet engine that calculates real workbooks.
-- A learning course or teaching platform.
+- A backend, database or user accounts
+- An AI assistant
+- A spreadsheet engine that calculates real workbooks
+- A learning course or teaching platform
 
-## 3. Setup & Design
+## 3. Requirements
 
-### 3.1 Technology Stack
+### 3.1 Functional Requirements
 
-ExcelDex is a client-side web application built with:
+| ID | Requirement |
+|---|---|
+| FR-01 | Show results as the user types, matching entry names, task phrases, keywords, descriptions and the text inside steps and notes. |
+| FR-02 | Match words within one or two edits of an entry's title, keywords or task phrases, so small typos still find it. |
+| FR-03 | Match different forms of the same word, such as "reference", "references" and "referenced", by trimming common endings. |
+| FR-04 | Filter the home page by Functions, Tips and each topic, with more than one filter selected at a time. |
+| FR-05 | Let users edit a formula's arguments, add or remove optional arguments, reset it and copy it, without editing the formula text directly. |
+| FR-06 | Rebuild the plain-English explanation from the formula each time its arguments change. |
+| FR-07 | Show the sample data and the result for every example. |
+| FR-08 | Show Windows and Mac keycaps for each shortcut, marked "hold together" or "press in turn". |
+| FR-09 | Link each entry to the Microsoft page it was checked against, with the date it was last checked. |
+| FR-10 | Show a visible note on any part of a tip that is not in Microsoft's documentation. |
+| FR-11 | Remember the chosen light or dark theme in the browser. |
 
-- React and TypeScript for the interface and logic.
-- CSS for styling, design tokens and responsive layout.
-- Vite for development and building.
-- JSON for the content (functions and tips).
-- Vitest, Testing Library and axe-core for automated tests.
-- Linting with oxlint.
+### 3.2 Non-Functional Requirements
 
-### 3.2 System Architecture
+| ID | Category | Requirement |
+|---|---|---|
+| NFR-01 | Privacy | No accounts, analytics or third-party requests, with self-hosted fonts. A test fails if a third-party request is added. |
+| NFR-02 | Accessibility | Text colours meet WCAG 2.2 AA contrast (4.5:1 for normal text), checked by automated tests, and axe-core checks run on the real screens. |
+| NFR-03 | Usability | Search and filters can be used with the keyboard, and the layout adapts to smaller screens. |
+| NFR-04 | Search Quality | Search is measured against an evaluation set split into tuning and held-out queries, compared with the original simple matcher. |
+| NFR-05 | Portability | A static site with no backend, so it can be hosted anywhere. |
+| NFR-06 | Maintainability | Type-checking, linting, the build and the tests run on every push. |
+
+## 4. Setup & Design
+
+### 4.1 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Interface |
+| TypeScript | Logic and type safety |
+| CSS | Styling, design tokens and responsive layout |
+| Vite | Development and building |
+| JSON | Content (functions and tips) |
+| Vitest, Testing Library, axe-core | Automated tests |
+| oxlint | Linting |
+
+### 4.2 System Architecture
 
 ExcelDex separates the content, search, formula handling and interface into different parts of the project.
 
@@ -83,25 +100,32 @@ ExcelDex separates the content, search, formula handling and interface into diff
 - The components contain the search box, home page, answer panel and keycaps.
 - The eval folder holds the search evaluation queries, metrics and report.
 
-### 3.3 Design Decisions
+### 4.3 Design Decisions
 
-- The site is static with no backend, so it can be hosted anywhere and has nothing to keep running.
+- The site is static with no backend, so it has nothing to keep running.
 - The formula builder only lets users edit arguments, so the formula cannot be broken by accident.
-- Every entry links to the Microsoft page it was checked against, with the date checked.
-- Shortcuts missing from Microsoft's documentation are kept but carry a visible note.
-- There are no third-party requests, and a test fails if any are added.
+- Shortcuts missing from Microsoft's documentation are kept, with a note, rather than left out.
+- The content lives in one JSON file, kept apart from the search and interface code.
 
-### 3.4 Running the Project
+### 4.4 Installation & Usage
 
-Install the project dependencies with npm install, then run npm run dev to start the development server.
+ExcelDex runs in the browser at [asorajx.github.io/exceldex](https://asorajx.github.io/exceldex/), with nothing to install.
 
-## 4. Methodology
+To run it from source, you need Node.js 22.22+ or 24.15+ and npm. Run `npm install`, then `npm run dev`, and open the local address shown in the terminal. See [DEVELOPMENT.md](DEVELOPMENT.md) for all commands.
+
+## 5. Methodology
 
 ExcelDex was built in small steps, developing the content, search and interface together instead of writing many entries before checking search. Each query is cleaned, split into stemmed words and scored against every entry, with adjustments for typos, rare words and how many of the query's words an entry matches.
 
 Search was measured with an evaluation set of test queries, split into tuning and held-out sets, and compared against the original simple matcher. The project also runs type checking, linting and a production build.
 
-## 5. Limitations & Risks
+## 6. Testing & Findings
+
+ExcelDex includes automated tests covering search, formula parsing, entry data, clipboard and keyboard behaviour, accessibility, colour contrast and privacy. The tests are in [tests](../tests), and the search evaluation is in [eval](../eval).
+
+On the held-out queries, typo tolerance, stemming and reading body text gave the biggest gains over the original matcher. The tests catch regressions, but they do not replace testing with real users, screen readers or other browsers.
+
+## 7. Limitations & Risks
 
 - Search has no synonym list. If a word never appears in an entry, the entry cannot be found by it.
 - Search cannot say "nothing relevant", so a query such as "pivot table" still returns weak matches.
@@ -110,16 +134,7 @@ Search was measured with an evaluation set of test queries, split into tuning an
 - Mac shortcuts come from Microsoft's list and have not been tested on a Mac.
 - Accessibility has not been checked with real screen readers, Safari, Firefox or real phones.
 
-## 6. Testings and Findings
-
-ExcelDex includes automated tests covering search, formula parsing, entry data, clipboard and keyboard behaviour, accessibility, colour contrast and privacy.
-
-- Run npm test to run the automated test suite.
-- Run npm run build to type-check and build for production, and npm run eval to produce the search evaluation report.
-
-On the held-out queries, typo tolerance, stemming and reading body text gave the biggest gains over the original matcher. The tests catch regressions, but they do not replace testing with real users, screen readers or other browsers.
-
-## 7. Challenges
+## 8. Challenges
 
 | Challenge | How it was handled |
 |---|---|
@@ -128,7 +143,14 @@ On the held-out queries, typo tolerance, stemming and reading body text gave the
 | Explaining formulas that change | The formula is parsed and rebuilt from its arguments, and the explanation is regenerated each time. |
 | Staying accessible and private | axe-core and contrast tests run on the real screens, and a test fails on any third-party request. |
 
-## 8. Improvements
+## 9. Lessons Learned
+
+- Measure quality instead of assuming it. Splitting test queries into tuning and held-out sets showed how well search worked on questions it had not been tuned for.
+- Design search around how people describe a task, not only exact names. Most users do not know the name of the function they need.
+- Generate explanations from the data they describe. An explanation built from the formula stays correct as the formula changes.
+- Put accessibility and privacy into automated tests. Checks that run on every change are easier to keep than a one-off review.
+
+## 10. Future Improvements
 
 - **Search Quality**
   - Collect real queries and add them to the evaluation file.

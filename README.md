@@ -1,19 +1,14 @@
+<img src="assets/icons/exceldex-favicon.svg" alt="" width="64">
+
 # ExcelDex
+
+[![CI/CD](https://github.com/Asorajx/exceldex/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Asorajx/exceldex/actions/workflows/ci-cd.yml)
 
 ExcelDex is a search-first quick reference for Excel functions and tips. It runs in the browser with no backend.
 
-> Live demo: https://asorajx.github.io/exceldex/
+Search for a function by name or by what you're trying to do, and get a plain-English explanation, sample data and a formula you can edit and copy into Excel.
 
-## Overview
-
-Search for a function by name or by what you're trying to do, and get a plain-English explanation, sample data and a formula you can edit and copy into Excel. Tips cover keyboard shortcuts and how-tos.
-
-## Goals
-
-- Answer "how do I do this in Excel?" with one search
-- Explain functions in plain language, with sample data so things like `A2:A5` actually mean something
-- Be upfront about sources, and flag shortcuts that aren't in Microsoft's documentation
-- Stay small, static, accessible and well tested
+![The ExcelDex home page](docs/images/exceldex.png)
 
 ## Features
 
@@ -21,56 +16,33 @@ Search for a function by name or by what you're trying to do, and get a plain-En
 - A formula builder with required and optional arguments, plus add, remove, reset and copy
 - An explanation that rewrites itself as you change the formula
 - Sample data and the result for every example
+- Keyboard shortcuts and how-tos for Windows and Mac
+- No accounts, analytics or third-party requests
 
-## Technology Stack
+## Live demo
 
-| Technology | Purpose |
-| --- | --- |
-| React | The interface |
-| TypeScript | Logic and type safety |
-| CSS | Styling, design tokens, responsive layout |
-| Vite | Dev server and production build |
-| JSON | The content (functions and tips) |
-| Vitest, Testing Library | Automated tests |
-| axe-core | Accessibility checks |
-| oxlint | Linting |
+Use ExcelDex in your browser at [asorajx.github.io/exceldex](https://asorajx.github.io/exceldex/). There's nothing to install.
 
-## Getting started
+## Running from source
 
-To run ExcelDex locally, clone or download the repository and follow the steps below. If you're using the hosted site, there's nothing to install.
-
-You'll need Node.js 22.22+ or 24.15+ (see `.nvmrc`) and npm. Open a terminal in the project folder.
-
-Install the dependencies:
+You'll need Node.js 22.22+ or 24.15+ and npm. Open a terminal in the project folder, then install the dependencies and start the development server:
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local address shown in the terminal.
+ExcelDex is built with React, TypeScript and Vite.
 
-Other useful commands:
+## Documentation
 
-```bash
-npm test        # unit, component, accessibility and privacy tests
-npm run build   # type-check and production build
-npm run preview # serve the production build locally
-npm run lint    # lint
-npm run eval    # search evaluation report
-```
+- [Development](docs/DEVELOPMENT.md)
+- [Project report](docs/P05-ExcelDex.md)
 
-If PowerShell blocks npm, use `npm.cmd` instead of `npm`.
+## Feedback
+
+Report a bug or suggest a feature on [GitHub Issues](https://github.com/Asorajx/exceldex/issues).
 
 ## Not affiliated with Microsoft
 
 ExcelDex is an independent project. It isn't affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Excel are trademarks of the Microsoft group of companies. Each entry links to the Microsoft page it was checked against.
-
-## Documentation
-
-Full project report: [P05-ExcelDex.md](docs/P05-ExcelDex.md)

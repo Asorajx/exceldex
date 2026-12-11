@@ -12,9 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Local tooling (preview server settings), not part of the project
-.claude/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -27,5 +24,4 @@ dist-ssr
 *.sw?
 
 # Notes kept for the project report (not published)
-docs/*
-!docs/P05-ExcelDex.md
+/local/
