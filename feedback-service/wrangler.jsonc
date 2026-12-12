@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "exceldex-feedback",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+
+  // Files in public/ are served as they are. Only other paths run the Worker.
+  "assets": { "directory": "./public" },
+
+  // Keep no logs or traces of requests.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+
+  // Counts are approximate and kept separately in each Cloudflare location.
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
+    { "name": "TOTAL_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

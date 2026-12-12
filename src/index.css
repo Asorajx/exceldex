@@ -170,7 +170,28 @@ kbd,
   z-index: 3; /* above the dim layer, so the toggle always works */
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   margin-bottom: 24px;
+}
+
+/* Matches the theme toggle beside it. */
+.feedback-link {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: var(--surface-2);
+  border-radius: 999px;
+  transition: background var(--t), color var(--t);
+}
+
+.feedback-link:hover {
+  color: var(--text);
+  background: var(--surface-3);
 }
 
 .theme-toggle {

@@ -25,3 +25,8 @@ dist-ssr
 
 # Notes kept for the project report (not published)
 /local/
+
+# Feedback service secrets and local Worker files
+.dev.vars*
+.wrangler
+*.pem

@@ -13,6 +13,8 @@ import type { ExcelEntry } from './types/excelEntry';
    ========================= */
 
 const POPULAR_IDS = ['xlookup', 'sumifs', 'countif', 'iferror', 'textjoin'];
+/* The feedback form is a separate page, so this site never sends anything itself. */
+const FEEDBACK_URL = 'https://exceldex-feedback.mugeuk.workers.dev';
 
 function findEntries(ids: string[]): ExcelEntry[] {
   return ids.map((id) => entries.find((e) => e.id === id)).filter((e) => e !== undefined);
@@ -41,6 +43,9 @@ export default function App() {
     <div className="app">
       <header className="hero">
         <div className="topbar">
+          <a className="feedback-link" href={FEEDBACK_URL} target="_blank" rel="noreferrer">
+            Feedback
+          </a>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
         <h1 className="logo">

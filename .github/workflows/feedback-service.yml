@@ -1,0 +1,54 @@
+# =========================
+#   Feedback Service Checks
+# =========================
+
+# Type-checks, tests and builds the feedback service. It never deploys and is given no secrets.
+name: Feedback service
+
+on:
+  push:
+    branches: [main]
+    paths: ['feedback-service/**', '.github/workflows/feedback-service.yml']
+  pull_request:
+    paths: ['feedback-service/**', '.github/workflows/feedback-service.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+
+# =========================
+#   Jobs
+# =========================
+
+jobs:
+  check:
+    name: Type check, test and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: feedback-service
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # Install scripts from packages are not run.
+      - name: Install packages
+        run: npm ci --ignore-scripts
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      # A dry run bundles the Worker without publishing it.
+      - name: Build
+        run: npm run build

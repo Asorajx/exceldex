@@ -6,7 +6,7 @@ Source code: [github.com/Asorajx/exceldex](https://github.com/Asorajx/exceldex)
 
 ## 1. Overview
 
-ExcelDex is a search-first quick reference for Excel functions and tips. It runs in the browser with no backend.
+ExcelDex is a search-first quick reference for Excel functions and tips. It runs in the browser with no backend. Feedback is collected by a [separate service](../feedback-service), which the website only links to.
 
 Users search by function name or by describing what they want to do, and get a plain-English explanation, sample data and a formula they can edit and copy into Excel.
 
@@ -36,13 +36,14 @@ ExcelDex answers "how do I do this in Excel?" with one search. Results appear as
 | Worked Examples | Every example shows its sample data and the result. |
 | Tips | Keyboard shortcuts and how-tos for Windows and Mac. |
 | Sources | Each entry links to the Microsoft page it was checked against. |
-| Privacy | No accounts, no analytics and no third-party requests. |
+| Feedback | Send a comment or a new tip from a separate page, with no account. |
+| Privacy | No accounts, no analytics and no third-party requests on the website. |
 
 ## 2. Scope
 
 The current implementation does not provide:
 
-- A backend, database or user accounts
+- A backend, database or user accounts for the website itself
 - An AI assistant
 - A spreadsheet engine that calculates real workbooks
 - A learning course or teaching platform
@@ -64,17 +65,20 @@ The current implementation does not provide:
 | FR-09 | Link each entry to the Microsoft page it was checked against, with the date it was last checked. |
 | FR-10 | Show a visible note on any part of a tip that is not in Microsoft's documentation. |
 | FR-11 | Remember the chosen light or dark theme in the browser. |
+| FR-12 | Open the feedback page in a new tab from a Feedback button. |
+| FR-13 | Let visitors send a comment or a new tip without an account, and save it as an issue in a private repository. |
 
 ### 3.2 Non-Functional Requirements
 
 | ID | Category | Requirement |
 |---|---|---|
-| NFR-01 | Privacy | No accounts, analytics or third-party requests, with self-hosted fonts. A test fails if a third-party request is added. |
+| NFR-01 | Privacy | The website has no accounts, analytics or third-party requests, with self-hosted fonts. A test fails if a third-party request is added. |
 | NFR-02 | Accessibility | Text colours meet WCAG 2.2 AA contrast (4.5:1 for normal text), checked by automated tests, and axe-core checks run on the real screens. |
 | NFR-03 | Usability | Search and filters can be used with the keyboard, and the layout adapts to smaller screens. |
 | NFR-04 | Search Quality | Search is measured against an evaluation set split into tuning and held-out queries, compared with the original simple matcher. |
-| NFR-05 | Portability | A static site with no backend, so it can be hosted anywhere. |
-| NFR-06 | Maintainability | Type-checking, linting, the build and the tests run on every push. |
+| NFR-05 | Portability | The website is a static site with no backend, so it can be hosted anywhere. |
+| NFR-06 | Maintainability | Type-checking, linting, the build and the tests run on every push. The feedback service has its own checks. |
+| NFR-07 | Security | The feedback page checks that a person is sending, limits how often messages are sent, sets security headers and keeps no logs. |
 
 ## 4. Setup & Design
 
@@ -89,6 +93,9 @@ The current implementation does not provide:
 | JSON | Content (functions and tips) |
 | Vitest, Testing Library, axe-core | Automated tests |
 | oxlint | Linting |
+| Cloudflare Workers | Runs the feedback page |
+| Cloudflare Turnstile | Keeps automated messages out |
+| GitHub App | Saves messages to a private repository |
 
 ### 4.2 System Architecture
 
@@ -99,13 +106,16 @@ ExcelDex separates the content, search, formula handling and interface into diff
 - The formula module parses a formula, rebuilds it, and explains it in words.
 - The components contain the search box, home page, answer panel and keycaps.
 - The eval folder holds the search evaluation queries, metrics and report.
+- The feedback-service folder holds the feedback page, with its own packages, tests and publishing.
 
 ### 4.3 Design Decisions
 
-- The site is static with no backend, so it has nothing to keep running.
+- The website is static with no backend, so it keeps working if the feedback service does not.
 - The formula builder only lets users edit arguments, so the formula cannot be broken by accident.
 - Shortcuts missing from Microsoft's documentation are kept, with a note, rather than left out.
 - The content lives in one JSON file, kept apart from the search and interface code.
+- Feedback is a separate page, so the website runs no outside code and sends nothing itself.
+- Messages go to a private repository through an app that can only add issues there.
 
 ### 4.4 Installation & Usage
 
@@ -121,7 +131,7 @@ Search was measured with an evaluation set of test queries, split into tuning an
 
 ## 6. Testing & Findings
 
-ExcelDex includes automated tests covering search, formula parsing, entry data, clipboard and keyboard behaviour, accessibility, colour contrast and privacy. The tests are in [tests](../tests), and the search evaluation is in [eval](../eval).
+ExcelDex includes automated tests covering search, formula parsing, entry data, clipboard and keyboard behaviour, accessibility, colour contrast and privacy. The tests are in [tests](../tests), and the search evaluation is in [eval](../eval). The feedback service has [its own tests](../feedback-service/tests), which use stand-ins for GitHub and Turnstile.
 
 On the held-out queries, typo tolerance, stemming and reading body text gave the biggest gains over the original matcher. The tests catch regressions, but they do not replace testing with real users, screen readers or other browsers.
 
@@ -133,6 +143,8 @@ On the held-out queries, typo tolerance, stemming and reading body text gave the
 - All queries were written by the author, so they show how search behaves, not how strangers would use it.
 - Mac shortcuts come from Microsoft's list and have not been tested on a Mac.
 - Accessibility has not been checked with real screen readers, Safari, Firefox or real phones.
+- Cloudflare can see each feedback message as it passes through.
+- Spam protection cannot stop every unwanted message, and retrying after a lost connection can save a message twice.
 
 ## 8. Challenges
 
@@ -142,6 +154,7 @@ On the held-out queries, typo tolerance, stemming and reading body text gave the
 | Measuring search quality honestly | Queries are split into tuning and held-out sets, and the report shows results with and without word-for-word copies. |
 | Explaining formulas that change | The formula is parsed and rebuilt from its arguments, and the explanation is regenerated each time. |
 | Staying accessible and private | axe-core and contrast tests run on the real screens, and a test fails on any third-party request. |
+| Taking feedback without a backend on the website | A separate service holds the keys, and the website only links to it. |
 
 ## 9. Lessons Learned
 

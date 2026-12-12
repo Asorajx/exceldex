@@ -41,7 +41,9 @@ ExcelDex is built with React, TypeScript and Vite.
 
 ## Feedback
 
-Report a bug or suggest a feature on [GitHub Issues](https://github.com/Asorajx/exceldex/issues).
+Select **Feedback** in ExcelDex to send a comment or suggest a tip. No account is needed. It opens a separate page run on Cloudflare.
+
+You can also report a bug or suggest a feature publicly on [GitHub Issues](https://github.com/Asorajx/exceldex/issues).
 
 ## Not affiliated with Microsoft
 

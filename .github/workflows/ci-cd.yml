@@ -7,9 +7,12 @@
 name: CI/CD
 
 on:
+  # Changes to the feedback service alone do not rebuild or publish the website.
   push:
     branches: [main]
+    paths-ignore: ['feedback-service/**']
   pull_request:
+    paths-ignore: ['feedback-service/**']
   workflow_dispatch:
 
 # Read-only access by default; only the deploy job is allowed to publish.

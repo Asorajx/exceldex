@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ExcelDex feedback</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./feedback.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="logo" href="https://asorajx.github.io/exceldex/" aria-label="ExcelDex home">Excel<span>Dex</span></a>
+        <h1>Send feedback</h1>
+      </header>
+
+      <noscript><p>Turn on JavaScript to send feedback.</p></noscript>
+
+      <!-- The Turnstile site key is public. Paste it into data-sitekey before publishing. -->
+      <form method="post" data-sitekey="0x4AAAAAAGsDDZZEGo3DFdd7">
+        <label for="type">Type</label>
+        <select id="type" name="type">
+          <option value="feedback">Feedback</option>
+          <option value="tip">New tip</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="8"
+          minlength="10"
+          maxlength="2000"
+          required
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+
+        <p class="note">Sent through Cloudflare and saved on GitHub. Don't include personal details.</p>
+
+        <div id="check"></div>
+        <button type="submit">Submit</button>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+  </body>
+</html>

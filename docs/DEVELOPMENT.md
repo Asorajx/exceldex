@@ -22,3 +22,7 @@ npm run preview # serve the production build locally
 npm run lint    # lint
 npm run eval    # search evaluation report
 ```
+
+## Feedback service
+
+The feedback page lives in [feedback-service](../feedback-service). It has its own packages, tests and publishing steps, described in its [README](../feedback-service/README.md).

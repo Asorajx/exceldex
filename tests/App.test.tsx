@@ -30,6 +30,15 @@ describe('App', () => {
     expect(screen.getByRole('option', { name: /^XLOOKUP/ })).toBeInTheDocument();
   });
 
+  it('links to the feedback page in a new tab, without saying where the visitor came from', () => {
+    render(<App />);
+
+    const link = screen.getByRole('link', { name: 'Feedback' });
+    expect(link).toHaveAttribute('href', 'https://exceldex-feedback.mugeuk.workers.dev');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noreferrer');
+  });
+
   it('lists every entry on the home page', () => {
     render(<App />);
 
